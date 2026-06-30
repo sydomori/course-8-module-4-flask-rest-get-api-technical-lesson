@@ -4,17 +4,27 @@ from flask import Flask, jsonify, request
 
 app = Flask(__name__)
 
-#responds to GET requests at /
+# TODO: Define mock data for a list of products
+# Example: Each product should have id, name, price, and category
+data = [
+    {"id": 1, "name": "Laptop", "price": 899.99, "category": "electronics"},
+    {"id": 2, "name": "Book", "price": 14.99, "category": "books"},
+    {"id": 3, "name": "Desk", "price": 199.99, "category": "furniture"},
+]
+
+# TODO: Implement a homepage route that returns a JSON welcome message
 @app.route("/")
 def index():
     return jsonify({"message": "Welcome to the Product API!", "resource_endpoint": "/products"}), 200
 
-# TODO: Define mock data for a list of products
-# Example: Each product should have id, name, price, and category
-
-# TODO: Implement a homepage route that returns a JSON welcome message
-
 # TODO: Implement GET /products to return all products or filter by category
+@app.route("/products", methods=["GET"])
+def get_products():
+    category = request.args.get("category")
+    if category:
+        filtered_products = [product for product in data if product["category"] == category]
+        return jsonify(filtered_products), 200
+    return jsonify(data), 200
 
 # TODO: Implement GET /products/<id> to return a single product by ID
 
