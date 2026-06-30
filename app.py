@@ -27,6 +27,13 @@ def get_products():
     return jsonify(data), 200
 
 # TODO: Implement GET /products/<id> to return a single product by ID
+@app.route("/products/<int:id>", methods=["GET"])
+def get_product(id):
+  for product in data:
+    if product["id"] == id:
+      return jsonify(product), 200
+  return jsonify({"message": "Product not found"}), 404
+
 
 if __name__ == "__main__":
     app.run(debug=True)
