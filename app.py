@@ -4,6 +4,11 @@ from flask import Flask, jsonify, request
 
 app = Flask(__name__)
 
+#responds to GET requests at /
+@app.route("/")
+def index():
+    return jsonify({"message": "Welcome to the Product API!", "resource_endpoint": "/products"}), 200
+
 # TODO: Define mock data for a list of products
 # Example: Each product should have id, name, price, and category
 
